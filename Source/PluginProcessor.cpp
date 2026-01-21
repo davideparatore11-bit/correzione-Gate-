@@ -29,6 +29,7 @@ Gate::Params PluginProcessor::pullGateParams()
     p.holdMs       = v(ParamIDs::holdMs);
     p.rangeDb      = v(ParamIDs::rangeDb);
     p.hysteresisDb = v(ParamIDs::hysteresis);
+    p.makeupDb     = v(ParamIDs::makeupDb);
     p.detector     = (int)v(ParamIDs::detector);
     p.stereoLink   = v(ParamIDs::stereoLink) > 0.5f;
     p.externalSC   = v(ParamIDs::externalSC) > 0.5f;
@@ -70,5 +71,5 @@ void PluginProcessor::setStateInformation(const void* data, int size)
 
 juce::AudioProcessorEditor* PluginProcessor::createEditor()
 {
-    return new PluginEditor(*this);
+    return new GateAudioProcessorEditor(*this);
 }

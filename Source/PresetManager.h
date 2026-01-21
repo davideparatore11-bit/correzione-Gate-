@@ -216,7 +216,7 @@ private:
             setParam(ParamIDs::hysteresis,  juce::String(hyst));
             setParam(ParamIDs::detector,    juce::String(detector));
             setParam(ParamIDs::stereoLink,  link ? "1" : "0");
-            setParam(ParamIDs::useExtSC,    extSC ? "1" : "0");
+            setParam(ParamIDs::externalSC,  extSC ? "1" : "0");
             setParam(ParamIDs::lookaheadMs, juce::String(look));
             setParam(ParamIDs::makeupDb,    juce::String(makeup));
             setParam(ParamIDs::bypass,      bypass ? "1" : "0");

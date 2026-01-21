@@ -78,6 +78,7 @@ void Gate::process(juce::AudioBuffer<float>& audio,
 
     const int nS = audio.getNumSamples();
     const int nC = audio.getNumChannels();
+    const float makeupLin = dsp::dbToLin(params.makeupDb);
 
     const juce::AudioBuffer<float>* sc =
         (params.externalSC && sidechain) ? sidechain : &audio;
@@ -101,7 +102,7 @@ void Gate::process(juce::AudioBuffer<float>& audio,
 
         for (int ch = 0; ch < nC; ++ch)
         {
-            const float g = (ch == 0 ? gL : gR);
+            const float g = (ch == 0 ? gL : gR) * makeupLin;
             audio.setSample(ch, i, audio.getSample(ch, i) * g);
         }
 

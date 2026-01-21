@@ -1,5 +1,5 @@
 #include "PluginEditor.h"
-#include "DbMath.h"
+#include "DSPMath.h"
 
 static float bufferPeak(const juce::AudioBuffer<float>& b)
 {
@@ -9,7 +9,7 @@ static float bufferPeak(const juce::AudioBuffer<float>& b)
     return p;
 }
 
-GateAudioProcessorEditor::GateAudioProcessorEditor(GateAudioProcessor& p)
+GateAudioProcessorEditor::GateAudioProcessorEditor(PluginProcessor& p)
     : juce::AudioProcessorEditor(&p), processor(p)
 {
     setSize(920, 520);
@@ -68,7 +68,7 @@ GateAudioProcessorEditor::GateAudioProcessorEditor(GateAudioProcessor& p)
     makeupAtt = std::make_unique<SliderAtt>(processor.apvts, ParamIDs::makeupDb, makeup);
 
     linkAtt   = std::make_unique<ButtonAtt>(processor.apvts, ParamIDs::stereoLink, stereoLink);
-    scAtt     = std::make_unique<ButtonAtt>(processor.apvts, ParamIDs::useExtSC, extSC);
+    scAtt     = std::make_unique<ButtonAtt>(processor.apvts, ParamIDs::externalSC, extSC);
     bypassAtt = std::make_unique<ButtonAtt>(processor.apvts, ParamIDs::bypass, bypass);
 
     detAtt    = std::make_unique<ComboAtt>(processor.apvts, ParamIDs::detector, detector);
@@ -155,13 +155,13 @@ void GateAudioProcessorEditor::timerCallback()
 {
     // We can only approximate meters from UI side without tap points;
     // for now: show GR from processor + simple animation
-    const float gr = processor.getLastGRDb();
+    const float gr = processor.getGateGR();
     grLabel.setText("GR: " + juce::String(gr, 1) + " dB", juce::dontSendNotification);
 
     // Fake meters: use GR to animate a "feel" (pro UX), but if you want real meters we add tap points in processor
     // Minimal acceptable: map GR to output change
     inPeak  = juce::jlimit(0.0f, 1.0f, inPeak  * 0.92f + 0.08f * 0.7f);
-    outPeak = juce::jlimit(0.0f, 1.0f, outPeak * 0.92f + 0.08f * DbMath::dbToLin(-gr));
+    outPeak = juce::jlimit(0.0f, 1.0f, outPeak * 0.92f + 0.08f * dsp::dbToLin(-gr));
 
     inMeter.setLevelLinear(inPeak);
     outMeter.setLevelLinear(outPeak);
