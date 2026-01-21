@@ -7,7 +7,7 @@
 class GateAudioProcessorEditor : public juce::AudioProcessorEditor, private juce::Timer
 {
 public:
-    explicit GateAudioProcessorEditor(GateAudioProcessor&);
+    explicit GateAudioProcessorEditor(PluginProcessor&);
     ~GateAudioProcessorEditor() override;
 
     void paint(juce::Graphics&) override;
@@ -16,7 +16,7 @@ public:
 private:
     void timerCallback() override;
 
-    GateAudioProcessor& processor;
+    PluginProcessor& processor;
 
     // Controls
     juce::Slider threshold, ratio, attack, release, hold, range, hysteresis, lookahead, makeup;

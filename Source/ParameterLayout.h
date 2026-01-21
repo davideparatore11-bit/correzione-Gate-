@@ -38,6 +38,10 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout
         ParamIDs::hysteresis, "Hysteresis",
         juce::NormalisableRange<float>(0.0f, 24.0f, 0.01f), 3.0f));
 
+    params.push_back(std::make_unique<AP>(
+        ParamIDs::makeupDb, "Makeup",
+        juce::NormalisableRange<float>(-24.0f, 24.0f, 0.01f), 0.0f));
+
     params.push_back(std::make_unique<AC>(
         ParamIDs::detector, "Detector",
         juce::StringArray{ "Peak", "RMS" }, 0));

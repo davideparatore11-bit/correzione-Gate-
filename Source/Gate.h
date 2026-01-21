@@ -15,6 +15,7 @@ public:
         float holdMs       = 20.0f;
         float rangeDb      = -60.0f;
         float hysteresisDb = 3.0f;
+        float makeupDb     = 0.0f;
         int   detector     = 0;
         bool  stereoLink   = true;
         bool  externalSC   = false;
